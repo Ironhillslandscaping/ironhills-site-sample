@@ -1,8 +1,10 @@
-# Ironhills Landscaping: static website sample
+# Ironhills Landscaping website (GitHub Pages)
 
-This is a **static sample copy** of the live Wix site **https://www.ironhillslandscaping.com**, rebuilt as plain HTML/CSS so it can be hosted on **GitHub Pages**.
+This repo is the **live website for https://www.ironhillslandscaping.com**, served by **GitHub Pages**. It's a plain HTML/CSS rebuild of the former Wix site, made on 2026-11-24.
 
-> **This is not the live site.** Every page has `<meta name="robots" content="noindex,nofollow">`, and `robots.txt` disallows all crawling, so this copy won't compete with the real site in Google. No domain or CNAME is set up, and nothing on the Wix site was changed.
+> **Went live 2026-11-30.** The `CNAME` file sets the custom domain to `www.ironhillslandscaping.com`, and GitHub redirects the bare domain to `www`. Pages are indexable, `robots.txt` allows all crawling and points to `sitemap.xml`, and every page's canonical and `og:url` tags use `https://www.ironhillslandscaping.com/<path>/`.
+>
+> **DNS** is managed in Wix (name servers `ns14`/`ns15.wixdns.net`): the apex A records point to GitHub Pages (185.199.108-111.153), and `www` is a CNAME to `ironhillslandscaping.github.io`. The Google Workspace MX records and the Google site-verification TXT record are unchanged. `ironrockretention.com` forwards here through the separate `Ironhillslandscaping/ironrockretention-redirect` repo.
 
 ## What's here
 
@@ -13,11 +15,13 @@ This is a **static sample copy** of the live Wix site **https://www.ironhillslan
 | `assets/video/` | Wix-hosted videos (section backgrounds and inline clips) downloaded at 720p. |
 | `assets/embeds/` | The two JobTread request-form embeds, copied verbatim from the Wix "HTML embed" boxes (contact page and design page). |
 | `assets/css/site.css`, `assets/js/site.js` | Shared stylesheet, plus a small script for the mobile menu and dropdowns. |
-| `robots.txt`, `404.html`, `.nojekyll` | Crawl block, not-found page, and a flag telling GitHub Pages to skip Jekyll processing. |
+| `CNAME`, `robots.txt`, `sitemap.xml`, `404.html`, `.nojekyll` | Custom domain, allow-all crawl rules, sitemap of the 65 public pages, not-found page, and a flag telling GitHub Pages to skip Jekyll processing. |
+| `thank-you/` | The noindexed form-confirmation page from the Wix site. |
+| Redirect stubs | Small pages at the old Wix redirect paths (`/orem`, `/coming-soon-03*`, `/copy-of-*`, `/general-3`, `/locations/copy-of-*`, `/locations/hila`). They forward visitors to the new page with a meta refresh and script, and carry a canonical tag. These replace the 301 redirects that were set in Wix's URL redirect manager. |
 | `tools/linkcheck.py` | Local link and asset checker. |
 | `tools/build/` | The capture and build scripts used to generate the site (see below). |
 
-All internal links are **relative**, so the site works from a GitHub Pages project URL such as `https://<user>.github.io/<repo>/`, from a custom domain, or from a local folder server. External links are unchanged: Calendly booking, Google reviews and maps, YouTube, social profiles, `tel:` and `mailto:`.
+All internal links are **relative**, so the site works on the custom domain or from a local folder server. Wix URLs without a trailing slash (such as `/services`) get a 301 from GitHub to the slash version (`/services/`). External links are unchanged: Calendly booking, Google reviews and maps, YouTube, social profiles, `tel:` and `mailto:`.
 
 ## How it was built (2026-11-24)
 
@@ -34,6 +38,8 @@ pip install playwright pillow      # uses the system Chrome at /usr/bin/google-c
 cd tools/build
 python3 capture.py urls.txt --force    # writes pages/*.json, raw/*.html, shots/*.png
 python3 build.py ../..                 # regenerates the site into the repo root
+# NOTE: the build script still writes the old noindex sample head. After a rebuild, re-apply the
+# go-live changes (no noindex tag; canonical/og:url; CNAME, robots.txt, sitemap.xml; thank-you page and redirect stubs).
 ```
 
 ## Check links locally
