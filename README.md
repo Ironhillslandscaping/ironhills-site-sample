@@ -15,8 +15,10 @@ This repo is the **live website for https://www.ironhillslandscaping.com**, serv
 | `assets/video/` | Wix-hosted videos (section backgrounds and inline clips) downloaded at 720p. |
 | `assets/embeds/` | The two JobTread request-form embeds, copied verbatim from the Wix "HTML embed" boxes (contact page and design page). |
 | `assets/css/site.css`, `assets/js/site.js` | Shared stylesheet, plus a small script for the mobile menu and dropdowns. |
+| `assets/css/ads-landing.css`, `assets/js/ads-landing.js` | Styles and small helpers for the paid-search consultation landing page. |
 | `CNAME`, `robots.txt`, `sitemap.xml`, `404.html`, `.nojekyll` | Custom domain, allow-all crawl rules, sitemap of the 65 public pages, not-found page, and a flag telling GitHub Pages to skip Jekyll processing. |
 | `thank-you/` | The noindexed form-confirmation page from the Wix site. |
+| `request-free-consultation/` | Noindexed Google Ads consultation landing page. The form is the GoHighLevel **IHL Google Ads Form** (`55XyjbmuUzYMtqpso3tk`). Confirmation page: `/request-free-consultation/thank-you/`. These URLs are omitted from `sitemap.xml`. |
 | Redirect stubs | Small pages at the old Wix redirect paths (`/orem`, `/coming-soon-03*`, `/copy-of-*`, `/general-3`, `/locations/copy-of-*`, `/locations/hila`). They forward visitors to the new page with a meta refresh and script, and carry a canonical tag. These replace the 301 redirects that were set in Wix's URL redirect manager. |
 | `tools/linkcheck.py` | Local link and asset checker. |
 | `tools/build/` | The capture and build scripts used to generate the site (see below). |
