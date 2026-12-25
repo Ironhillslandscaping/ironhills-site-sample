@@ -167,3 +167,41 @@ body.lp-thanks-page{padding-bottom:0}
   .lp a.lp-google-badge{width:100%}
   .lp-service-check{grid-template-columns:1fr}
 }
+
+/* Hero 3D-to-build project showcase + 3-step How It Works strip */
+.lp-hero-visual{
+  margin:18px 0 22px;padding:10px;border-radius:10px;
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);
+  backdrop-filter:blur(4px);
+}
+.lp-hero-visual-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+}
+.lp-hero-visual-grid img{
+  width:100%;height:148px;object-fit:cover;border-radius:6px;display:block;
+}
+.lp-hero-visual figcaption{
+  margin-top:8px;font-size:13px;line-height:1.35;color:rgba(255,255,255,.92);
+}
+.lp-how-it-works{background:#f7f5f1;padding-top:52px;padding-bottom:52px}
+.lp-steps{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;
+  list-style:none;margin:0;padding:0;
+}
+.lp-step{
+  background:#fff;border:1px solid #e6e2da;border-radius:10px;padding:24px 22px;
+  box-shadow:0 2px 8px rgba(0,0,0,.04);
+}
+.lp-step-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;border-radius:50%;background:#2f3a2c;color:#fff;
+  font-weight:800;font-size:16px;margin-bottom:12px;
+}
+.lp-step h3{margin:0 0 8px;font-size:20px;line-height:1.25}
+.lp-step p{margin:0;font-size:15px;line-height:1.55;color:#3f443d}
+@media (max-width:900px){
+  .lp-steps{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .lp-hero-visual-grid img{height:112px}
+}
